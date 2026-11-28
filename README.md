@@ -104,6 +104,6 @@ src/
 |---|---|---|
 | Ibrahem Alshikh | [@ibrahem-alshikh](https://github.com/ibrahem-alshikh) | _fill in_ |
 | Faisal Aljuaid | [@FaisalAljuaid](https://github.com/FaisalAljuaid) | _fill in_ |
-| _Third member name_ | _n/a_ | _fill in_ |
+| Ahmed  Alsefari | [@FaisalAljuaid](https://github.com/Ahmed-Alsefari) | _fill in_ |
 
 See `CODE_GUIDE_AR.md` for a short explanation of every folder and file.
