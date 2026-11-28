@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-display: 'Fraunces', serif; --gold: 168 97 12; }
+.dark { --gold: 244 178 70; }
+html[lang='ar'] { --font-display: 'Cairo', 'Tajawal', sans-serif; }
+
+@layer base {
+  html[lang='ar'] body { font-family: Tajawal, 'DM Sans', sans-serif; }
+  html[lang='ar'] .italic { font-style: normal; }
+  body { @apply bg-bg font-sans text-ink antialiased dark:bg-bg-dark dark:text-cream; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); }
+  ::selection { background: rgb(var(--gold) / .35); }
+
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-fern px-5 py-2.5 font-semibold text-cream transition
+      hover:-translate-y-0.5 hover:bg-ink active:translate-y-0 disabled:opacity-60
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold
+      dark:bg-gold dark:text-ink dark:hover:bg-sand;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-fern/40 px-5 py-2.5 font-semibold text-fern transition
+      hover:-translate-y-0.5 hover:bg-fern/10 disabled:opacity-60
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold
+      dark:border-sand/40 dark:text-sand dark:hover:bg-sand/10;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-fern/25 px-3 py-1 text-xs font-medium text-fern transition
+      dark:border-sand/25 dark:text-sand;
+  }
+  .chip-active { @apply border-transparent bg-fern text-cream dark:bg-gold dark:text-ink; }
+  .paper {
+    @apply rounded-2xl border border-slate-200 bg-surface dark:border-slate-700 dark:bg-surface-dark;
+  }
+  .hard-shadow { box-shadow: 5px 5px 0 0 rgba(22,26,36,.9); }
+  .dark .hard-shadow { box-shadow: 5px 5px 0 0 rgb(var(--gold)); }
+  .wavy { text-decoration: underline wavy rgb(var(--gold)); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-ink placeholder-slate-400
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold dark:border-slate-600 dark:bg-bg-dark dark:text-cream;
+  }
+}
+
+/* tooltip of the graph library */
+.scene-tooltip { font-family: 'DM Sans', Tajawal, sans-serif !important; }
+.cm-tip { background: #161A24; color: #F3EFE6; border: 1px solid #E8A23A; padding: 6px 10px; border-radius: 10px; font-size: 12px; line-height: 1.4; max-width: 260px; }
+.cm-tip b { display: block; font-family: Fraunces, Amiri, serif; font-size: 13px; }
+.cm-tip span { color: #F6D9A0; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
