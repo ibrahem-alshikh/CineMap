@@ -48,7 +48,7 @@ Indecent titles are hidden everywhere: edit the word list in `src/utils/safety.j
 ## Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/ibrahem-alshikh/CineMap.git
 cd cinemap
 npm install
 cp .env.example .env     # then fill in your keys
@@ -102,8 +102,8 @@ src/
 
 | Member | GitHub | Role |
 |---|---|---|
-| Ibrahem Alshikh | [@ibrahem-alshikh](https://github.com/ibrahem-alshikh) | _fill in_ |
-| Faisal Aljuaid | [@FaisalAljuaid](https://github.com/FaisalAljuaid) | _fill in_ |
-| Ahmed  Alsefari | [@FaisalAljuaid](https://github.com/Ahmed-Alsefari) | _fill in_ |
+| Ibrahem Alshikh | [@ibrahem-alshikh](https://github.com/ibrahem-alshikh) | Project Lead, Interactive Graph & Affinity Engine |
+| Faisal Aljuaid | [@FaisalAljuaid](https://github.com/FaisalAljuaid) | UI/UX Design, Pages, Localization (i18n) & Responsive Layout |
+| Ahmed  Alsefari | [@Ahmed-Alsefari](https://github.com/Ahmed-Alsefari) | Backend Integration (TMDB API, Firebase Auth & Firestore) |
 
 See `CODE_GUIDE_AR.md` for a short explanation of every folder and file.
