@@ -100,11 +100,12 @@ src/
 4. Every expansion result is cached per node, so re-expanding or resetting costs no extra API calls
 
 ## Team
-
+Supervised by >> **Dr. Reda bin Mohammed Khalifa**
 | Member | GitHub | Role |
 |---|---|---|
 | Ibrahem Alshikh | [@ibrahem-alshikh](https://github.com/ibrahem-alshikh) | Project Lead, Interactive Graph & Affinity Engine |
 | Faisal Aljuaid | [@FaisalAljuaid](https://github.com/FaisalAljuaid) | UI/UX Design, Pages, Localization (i18n) & Responsive Layout |
 | Ahmed  Alsefari | [@Ahmed-Alsefari](https://github.com/Ahmed-Alsefari) | Backend Integration (TMDB API, Firebase Auth & Firestore) |
+
 
 See `CODE_GUIDE_AR.md` for a short explanation of every folder and file.
