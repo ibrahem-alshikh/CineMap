@@ -1,4 +1,5 @@
-# 🎬 CineMap
+
+# <img src="./public/favicon.svg" width="25" alt="favicon">  CineMap
 
 Discover movies and TV shows through an **interactive graph**. Search one title and a map of similar movies *and* series grows around it. Double-click any node to expand it further.
 
