@@ -3,7 +3,7 @@
 
 Discover movies and TV shows through an **interactive graph**. Search one title and a map of similar movies *and* series grows around it. Double-click any node to expand it further.
 
-**Course:** CPIT-405 Web Applications · **Live demo:** https://ibrahem-alshikh.github.io/CineMap/
+**Course:** CPIT-405 Web Applications · [**Live demo:**](https://ibrahem-alshikh.github.io/CineMap/)
 
 ## Features
 
