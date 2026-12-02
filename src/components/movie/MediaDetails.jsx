@@ -43,6 +43,42 @@ export default function MediaDetails({ mediaType }) {
   // also reloads when the language changes, so titles/overviews follow the UI language
   useEffect(() => { setData(null); load(); }, [load, lang]);
 
+  useEffect(() => {
+    if (!data || String(data.id) !== String(id)) return;
+
+    try {
+      const old = JSON.parse(
+          localStorage.getItem('recentlyViewed') || '[]'
+      );
+
+      const item = {
+        id: data.id,
+        title: data.title,
+        name: data.name,
+        poster_path: data.poster_path,
+        vote_average: data.vote_average,
+        release_date: data.release_date,
+        first_air_date: data.first_air_date,
+        media_type: mediaType
+      };
+
+      const updated = [
+        item,
+        ...old.filter(m =>
+            m.id !== item.id ||
+            m.media_type !== item.media_type
+        )
+      ].slice(0, 10);
+
+      localStorage.setItem(
+          'recentlyViewed',
+          JSON.stringify(updated)
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  }, [data, mediaType, id]);
+
   if (error) return <ErrorState message={t(`errors.${error}`)} onRetry={error === 'network_error' ? load : () => navigate('/')} />;
   if (!data) return <div className="flex min-h-[60vh] items-center justify-center"><Loader size={48} /></div>;
 

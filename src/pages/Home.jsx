@@ -1,3 +1,4 @@
+import RecentlyViewed from '../components/home/RecentlyViewed';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -82,6 +83,7 @@ export default function Home() {
         </Reveal>
 
         <Reveal><PickerGame /></Reveal>
+        <RecentlyViewed />
 
         <Reveal>
           <div className="rounded-3xl bg-ink px-6 py-14 text-center text-cream dark:bg-forest">

@@ -1,5 +1,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
+import toast from 'react-hot-toast';
+import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../../api/tmdb';
 import { useTheme } from '../../context/ThemeContext';
 import { KIND_COLORS, NODE_COLORS } from '../../utils/lenses';
@@ -76,6 +78,9 @@ const GraphView = forwardRef(function GraphView(
   ref
 ) {
   const { theme } = useTheme();
+  const { i18n } = useTranslation();
+  const arabic = i18n.language?.startsWith('ar');
+  const [highlightId, setHighlightId] = useState(null);
   const dark = theme === 'dark';
   const wrapRef = useRef(null);
   const fgRef = useRef(null);
@@ -122,6 +127,32 @@ const GraphView = forwardRef(function GraphView(
 
   // Free layout: physics. Genre Compass: every card is pinned to its computed spot, animated there.
   const rootId = nodes[0]?.id;
+  // Best Match: compare the original affinity scores of displayed root neighbours.
+  const root = nodes[0];
+  const bestLink = root && root.type !== 'person' ? links.reduce((best, link) => {
+    if (idOf(link.source) !== rootId || idOf(link.target) === rootId ||
+        !Number.isFinite(link.score) || link.score <= 0) return best;
+    return !best || link.score > best.score ? link : best;
+  }, null) : null;
+  const bestNode = bestLink ? nodes.find(n => n.id === idOf(bestLink.target)) : null;
+  const bestId = bestNode?.id;
+  const bestLabel = bestNode?.label;
+  const bestScore = bestLink?.score;
+
+  useEffect(() => {
+    if (!bestId) { setHighlightId(null); return; }
+    setHighlightId(bestId);
+    const notice = toast.success(
+      `${arabic ? 'أفضل اقتراح' : 'Best match'}: ${bestLabel}`,
+      { duration: 5000, id: 'cinemap-best-match' }
+    );
+    const timer = setTimeout(() => {
+      setHighlightId(null);
+      wake(300);
+    }, 5000);
+    return () => { clearTimeout(timer); toast.dismiss(notice); };
+  }, [root, bestId, bestLabel, bestScore, arabic, wake]);
+
   useEffect(() => {
     const fg = fgRef.current;
     cancelAnimationFrame(tween.current);
@@ -173,8 +204,9 @@ const GraphView = forwardRef(function GraphView(
     const appear = Math.max(0.01, node._born ? easeOutBack(p) : 1);
     const hov = hoverId.current === node.id;
     const selected = node.id === selectedNodeId;
+    const recommended = node.id === highlightId;
     node._s = (node._s ?? 1) + ((hov ? 1.07 : 1) - (node._s ?? 1)) * 0.2;
-    const dim = selectedNodeId && !node.isRoot && !selected;
+    const dim = selectedNodeId && !node.isRoot && !selected && !recommended;
     node._a = (node._a ?? 1) + ((dim ? 0.5 : 1) - (node._a ?? 1)) * 0.14;
     const base = node.isRoot ? 1.25 : 1;
     node._w = CARD_W * base;
@@ -192,6 +224,10 @@ const GraphView = forwardRef(function GraphView(
     rr(ctx, x + 3, y + 4, CARD_W, CARD_H, R);
     ctx.fill();
     if (selected || node.isRoot) { ctx.shadowColor = node.isRoot ? '#FFD27A' : typeColor; ctx.shadowBlur = selected ? 26 : 16; }
+    if (recommended) {
+      ctx.shadowColor = '#FFD54A';
+      ctx.shadowBlur = 24 + 12 * Math.sin(now / 180);
+    }
     ctx.fillStyle = C.card;
     rr(ctx, x, y, CARD_W, CARD_H, R);
     ctx.fill();
@@ -244,6 +280,30 @@ const GraphView = forwardRef(function GraphView(
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(badge, x + CARD_W - bw / 2 + 6, y + 0.5);
+    }
+
+    // Temporary golden outline and label for the best recommendation.
+    if (recommended) {
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#FFD54A';
+      ctx.shadowColor = '#FFD54A';
+      ctx.shadowBlur = 14 + 8 * Math.sin(now / 180);
+      ctx.lineWidth = 2.5;
+      rr(ctx, x - 4, y - 4, CARD_W + 8, CARD_H + 8, R + 3);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      const tag = arabic ? 'أفضل اقتراح' : 'BEST MATCH';
+      ctx.font = '700 10px "DM Sans", Tajawal, sans-serif';
+      const tw = ctx.measureText(tag).width + 16;
+      ctx.fillStyle = '#FFD54A';
+      rr(ctx, -tw / 2, y + CARD_H + 8, tw, 18, 8);
+      ctx.fill();
+      ctx.fillStyle = '#161A24';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tag, 0, y + CARD_H + 17);
+      ctx.restore();
     }
 
     // marching-ants border while this card is expanding
@@ -331,7 +391,7 @@ const GraphView = forwardRef(function GraphView(
         onNodeHover={(n) => { hoverId.current = n ? n.id : null; wake(1400); if (wrapRef.current) wrapRef.current.style.cursor = n ? 'pointer' : 'grab'; }}
         onNodeClick={handleClick}
         onBackgroundClick={() => onNodeClick?.(null)}
-        autoPauseRedraw={!(awake || loadingNodeId)}
+        autoPauseRedraw={!(awake || loadingNodeId || highlightId)}
         enableNodeDrag={layout !== 'compass'}
         cooldownTicks={160}
         d3VelocityDecay={0.32}
